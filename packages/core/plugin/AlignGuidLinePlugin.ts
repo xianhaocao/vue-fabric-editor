@@ -97,8 +97,6 @@ class AlignGuidLinePlugin implements IPluginTempl {
     });
 
     canvas.on('object:moving', (e) => {
-
-
       if (viewportTransform === undefined || e.target === undefined) return;
 
       const activeObject = e.target;
@@ -395,10 +393,7 @@ class AlignGuidLinePlugin implements IPluginTempl {
       }
     });
 
-
     canvas.on('object:scaling', (e) => {
-
-
       if (viewportTransform === undefined || e.target === undefined) return;
 
       const activeObject = e.target;
@@ -488,7 +483,7 @@ class AlignGuidLinePlugin implements IPluginTempl {
             activeObject.set(
               'scaleX',
               ((activeLeft - (objectLeft - objectWidth / 2) + activeWidth) * activeObject.scaleX) /
-              activeObject.getScaledWidth()
+                activeObject.getScaledWidth()
             );
             break;
           }
@@ -522,7 +517,7 @@ class AlignGuidLinePlugin implements IPluginTempl {
               'scaleX',
               ((objectLeft + objectWidth / 2 - (activeLeft + activeWidth) + activeWidth) *
                 activeObject.scaleX) /
-              activeObject.getScaledWidth()
+                activeObject.getScaledWidth()
             );
             break;
           }
@@ -581,7 +576,7 @@ class AlignGuidLinePlugin implements IPluginTempl {
             activeObject.set(
               'scaleY',
               ((activeTop + activeHeight - (objectTop - objectHeight / 2)) * activeObject.scaleY) /
-              activeObject.getScaledHeight()
+                activeObject.getScaledHeight()
             );
             break;
           }
@@ -613,7 +608,7 @@ class AlignGuidLinePlugin implements IPluginTempl {
               'scaleY',
               ((objectTop + objectHeight / 2 - (activeTop + activeHeight) + activeHeight) *
                 activeObject.scaleY) /
-              activeObject.getScaledHeight()
+                activeObject.getScaledHeight()
             );
             break;
           }
@@ -644,7 +639,7 @@ class AlignGuidLinePlugin implements IPluginTempl {
             activeObject.set(
               'scaleX',
               ((objectLeft - objectWidth / 2 - activeObject.left) * activeObject.scaleX) /
-              activeObject.getScaledWidth()
+                activeObject.getScaledWidth()
             );
             break;
           }
@@ -683,7 +678,7 @@ class AlignGuidLinePlugin implements IPluginTempl {
             activeObject.set(
               'scaleX',
               ((activeLeft + activeWidth - (objectLeft + objectWidth / 2)) * activeObject.scaleX) /
-              activeObject.getScaledWidth()
+                activeObject.getScaledWidth()
             );
             break;
           }
@@ -713,7 +708,7 @@ class AlignGuidLinePlugin implements IPluginTempl {
             activeObject.set(
               'scaleY',
               ((objectTop - objectHeight / 2 - activeObject.top) * activeObject.scaleY) /
-              activeObject.getScaledHeight()
+                activeObject.getScaledHeight()
             );
             break;
           }
@@ -753,7 +748,7 @@ class AlignGuidLinePlugin implements IPluginTempl {
             activeObject.set(
               'scaleY',
               ((activeTop + activeHeight - (objectTop + objectHeight / 2)) * activeObject.scaleY) /
-              activeObject.getScaledHeight()
+                activeObject.getScaledHeight()
             );
 
             break;

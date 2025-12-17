@@ -6,6 +6,7 @@ import myMaterial from '@/components/myMaterial/index.vue';
 import tools from '@/components/tools.vue';
 import material from '@/components/material.vue';
 import layer from '@/components/layer.vue';
+import historyPanel from '@/components/historyPanel.vue';
 import { useI18n } from 'vue-i18n';
 // 路由
 import { useRoute } from 'vue-router';
@@ -25,6 +26,7 @@ const leftBarComponent = {
   fontStyle,
   layer,
   myMaterial,
+  historyPanel,
 };
 
 // fix: 修复vue-i18n function "t" not reactive inside ref object
@@ -65,6 +67,12 @@ const leftBar = reactive([
     key: 'myMaterial',
     name: computed(() => t('mine')),
     icon: 'ios-contact-outline',
+  },
+  {
+    // 历史记录
+    key: 'historyPanel',
+    name: computed(() => t('history.title')),
+    icon: 'md-time',
   },
 ]);
 // 隐藏工具条

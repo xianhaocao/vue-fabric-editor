@@ -2,6 +2,7 @@ import EventEmitter from 'events';
 import hotkeys from 'hotkeys-js';
 import ContextMenu from './ContextMenu.js';
 import ServersPlugin from './ServersPlugin';
+import HistoryManager from './HistoryManager.js';
 import { AsyncSeriesHook } from 'tapable';
 import type {
   IPluginMenu,
@@ -16,6 +17,7 @@ import Utils from './utils/utils';
 class Editor extends EventEmitter {
   private canvas: fabric.Canvas | null = null;
   contextMenu: ContextMenu | null = null;
+  historyManager: HistoryManager | null = null;
   [key: string]: any;
   private pluginMap: {
     [propName: string]: IPluginTempl;
@@ -42,6 +44,8 @@ class Editor extends EventEmitter {
     this._bindContextMenu();
     this._initActionHooks();
     this._initServersPlugin();
+    this._initHistoryManager();
+    this._bindCanvasEvents();
 
     this.Utils = Utils;
   }
@@ -185,6 +189,110 @@ class Editor extends EventEmitter {
 
   _initServersPlugin() {
     this.use(ServersPlugin);
+  }
+
+  /**
+   * 初始化历史记录管理器
+   */
+  private _initHistoryManager() {
+    if (this.canvas) {
+      this.historyManager = new HistoryManager(this.canvas, {
+        maxLength: 100,
+        autoSaveInterval: 10,
+      });
+
+      // 暴露历史记录相关API
+      this.undo = (steps: number = 1) => this.historyManager?.undo(steps) || false;
+      this.redo = (steps: number = 1) => this.historyManager?.redo(steps) || false;
+      this.recordHistory = (action: string, description: string) =>
+        this.historyManager?.record(action, description);
+      this.getHistoryStack = () => this.historyManager?.getHistoryStack() || [];
+      this.getCurrentIndex = () => this.historyManager?.getCurrentIndex() || -1;
+      this.canUndo = () => this.historyManager?.canUndo() || false;
+      this.canRedo = () => this.historyManager?.canRedo() || false;
+      this.clearHistory = () => this.historyManager?.clear();
+      this.getAutoSavePoints = () => this.historyManager?.getAutoSavePoints() || [];
+      this.getHistoryStatistics = () =>
+        this.historyManager?.getStatistics() || {
+          total: 0,
+          current: 0,
+          canUndo: false,
+          canRedo: false,
+          autoSavePoints: 0,
+          maxLength: 100,
+        };
+    }
+  }
+
+  /**
+   * 绑定画布事件，自动记录历史
+   */
+  private _bindCanvasEvents() {
+    if (!this.canvas) return;
+
+    // 监听对象添加事件
+    this.canvas.on('object:added', (e) => {
+      const object = e.target;
+      const type = object.type || 'object';
+      this.recordHistory('object:added', `添加了${type}`);
+    });
+
+    // 监听对象移除事件
+    this.canvas.on('object:removed', (e) => {
+      const object = e.target;
+      const type = object.type || 'object';
+      this.recordHistory('object:removed', `删除了${type}`);
+    });
+
+    // 监听对象修改事件
+    this.canvas.on('object:modified', (e) => {
+      const object = e.target;
+      const type = object.type || 'object';
+      this.recordHistory('object:modified', `修改了${type}`);
+    });
+
+    // 监听对象缩放事件
+    this.canvas.on('object:scaling', (e) => {
+      const object = e.target;
+      const type = object.type || 'object';
+      this.recordHistory('object:scaling', `缩放了${type}`);
+    });
+
+    // 监听对象旋转事件
+    this.canvas.on('object:rotating', (e) => {
+      const object = e.target;
+      const type = object.type || 'object';
+      this.recordHistory('object:rotating', `旋转了${type}`);
+    });
+
+    // 监听对象移动事件
+    this.canvas.on('object:moving', (e) => {
+      const object = e.target;
+      const type = object.type || 'object';
+      this.recordHistory('object:moving', `移动了${type}`);
+    });
+
+    // 监听对象倾斜事件
+    this.canvas.on('object:skewing', (e) => {
+      const object = e.target;
+      const type = object.type || 'object';
+      this.recordHistory('object:skewing', `倾斜了${type}`);
+    });
+
+    // 监听画布清空事件
+    this.canvas.on('canvas:cleared', () => {
+      this.recordHistory('canvas:cleared', '清空了画布');
+    });
+
+    // 监听历史记录更新事件，转发到编辑器
+    this.canvas.on('history:updated', (data) => {
+      this.emit('history:updated', data);
+    });
+
+    // 监听历史记录恢复事件，转发到编辑器
+    this.canvas.on('history:restored', (historyItem) => {
+      this.emit('history:restored', historyItem);
+    });
   }
 
   // 解决 listener 为 undefined 的时候卸载错误

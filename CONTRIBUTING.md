@@ -3,7 +3,8 @@
 你好！我们很高兴你有兴趣为 vue-fabric-editor 做出贡献。在提交你的贡献之前，请花点时间阅读以下指南：
 
 ## 快速上手
-vue-fabric-editor 依赖Node.js  v16版本进行开发，要确保你本地已安装Node.js。
+
+vue-fabric-editor 依赖 Node.js v16 版本进行开发，要确保你本地已安装 Node.js。
 
 ## 第一次贡献
 
@@ -18,4 +19,3 @@ vue-fabric-editor 依赖Node.js  v16版本进行开发，要确保你本地已�
 如果之前有人留言说会处理这个 issue 但是一两个星期都没有动静，那么你也可以接手处理这个 issue，当然还是需要留言告知其他人。
 
 ## Pull Request
-

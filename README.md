@@ -98,7 +98,8 @@ npm install -g pnpm@8.4.0
 pnpm i
 pnpm dev
 ```
-重要：必须使用pnpm 8.x，高版本pnpm会导致依赖不一致出现页面运行报错。
+
+重要：必须使用 pnpm 8.x，高版本 pnpm 会导致依赖不一致出现页面运行报错。
 
 ## 开发者服务
 
@@ -125,19 +126,17 @@ pnpm dev
   <a href="https://pro.kuaitu.cc" target="_blank">
   <img src="https://github.com/user-attachments/assets/5303395b-247d-45be-a411-ef27a389156c" alt="开源图片编辑器" />
   </a>
-  
-## 商品/服装DIY设计器
 
-<a href="https://new.kuaitu.cc/#/store"  target="_blank">商品DIY设计器</a> · <a href="https://ws0gdejldw.feishu.cn/docx/P8ZGdHQ9OoGxcaxyFYecXwO9nig?from=from_copylink"  target="_blank">DIY产品介绍</a></p>
+## 商品/服装 DIY 设计器
+
+<a href="https://new.kuaitu.cc/#/store"  target="_blank">商品 DIY 设计器</a> · <a href="https://ws0gdejldw.feishu.cn/docx/P8ZGdHQ9OoGxcaxyFYecXwO9nig?from=from_copylink"  target="_blank">DIY 产品介绍</a></p>
 
 ![image](https://github.com/user-attachments/assets/c00fcf50-4a71-4d0a-8f3c-78ac45324672)
 
 ## 二次元设计器
+
 吧唧/亚克力设计器
 ![20251103174139](https://github.com/user-attachments/assets/fbad98cb-24ff-431d-b4b7-314a4e1360e3)
-
-
-
 
 ## 贡献指南
 

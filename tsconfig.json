@@ -13,16 +13,11 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "esModuleInterop": true,
-    "lib": [
-      "esnext",
-      "dom"
-    ],
+    "lib": ["esnext", "dom"],
     "skipLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@/*": [
-        "./src/*"
-      ]
+      "@/*": ["./src/*"]
     }
   },
   "files": [],
@@ -34,7 +29,7 @@
     "src/**/*.vue",
     "typings/**/*.ts",
     "typings/**/*.d.ts",
-    "src/hooks/useMaterial.js",
+    "src/hooks/useMaterial.js"
   ],
   "references": [
     {
