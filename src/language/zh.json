@@ -170,7 +170,25 @@
   },
   "history": {
     "revocation": "撤销",
-    "redo": "重做"
+    "redo": "重做",
+    "historyPanel": "历史记录",
+    "historyTimeline": "历史时间轴",
+    "totalSteps": "总步数",
+    "autoSavePoints": "自动保存点",
+    "memoryUsage": "内存使用",
+    "noHistory": "暂无历史记录",
+    "undo5Steps": "撤销5步",
+    "undo10Steps": "撤销10步",
+    "redo5Steps": "重做5步",
+    "redo10Steps": "重做10步",
+    "clearAll": "清空历史",
+    "init": "初始化",
+    "add": "添加",
+    "delete": "删除",
+    "modify": "修改",
+    "transform": "变换",
+    "reset": "重置",
+    "unknown": "未知操作"
   },
   "upload_background": "上传背景",
   "mouseMenu": {
