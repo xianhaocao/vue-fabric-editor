@@ -113,8 +113,26 @@
     "modal_tittle": "Please enter"
   },
   "history": {
-    "revocation": "revocation",
-    "redo": "redo"
+    "revocation": "Undo",
+    "redo": "Redo",
+    "historyPanel": "History",
+    "historyTimeline": "History Timeline",
+    "totalSteps": "Total Steps",
+    "autoSavePoints": "Auto-save Points",
+    "memoryUsage": "Memory Usage",
+    "noHistory": "No history records",
+    "undo5Steps": "Undo 5 Steps",
+    "undo10Steps": "Undo 10 Steps",
+    "redo5Steps": "Redo 5 Steps",
+    "redo10Steps": "Redo 10 Steps",
+    "clearAll": "Clear History",
+    "init": "Initialize",
+    "add": "Add",
+    "delete": "Delete",
+    "modify": "Modify",
+    "transform": "Transform",
+    "reset": "Reset",
+    "unknown": "Unknown"
   },
   "select_image": "Select image",
   "upload_background": "Upload background",
