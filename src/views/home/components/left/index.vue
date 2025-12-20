@@ -6,6 +6,7 @@ import myMaterial from '@/components/myMaterial/index.vue';
 import tools from '@/components/tools.vue';
 import material from '@/components/material.vue';
 import layer from '@/components/layer.vue';
+import shapesLibrary from '@/components/shapesLibrary.vue';
 import { useI18n } from 'vue-i18n';
 // 路由
 import { useRoute } from 'vue-router';
@@ -25,6 +26,7 @@ const leftBarComponent = {
   fontStyle,
   layer,
   myMaterial,
+  shapesLibrary,
 };
 
 // fix: 修复vue-i18n function "t" not reactive inside ref object
@@ -41,6 +43,12 @@ const leftBar = reactive([
     key: 'tools',
     name: computed(() => t('elements')),
     icon: 'md-images',
+  },
+  {
+    //形状库
+    key: 'shapesLibrary',
+    name: computed(() => '形状库'),
+    icon: 'md-shapes',
   },
   {
     //字体样式
@@ -72,8 +80,8 @@ const hideToolsBar = () => {
   state.toolsBarShow = !state.toolsBarShow;
 };
 // 展示工具条
-const showToolsBar = (val) => {
-  menuActive.value = val;
+const showToolsBar = (val: string) => {
+  menuActive.value = val as keyof typeof leftBarComponent;
   state.toolsBarShow = true;
 };
 
